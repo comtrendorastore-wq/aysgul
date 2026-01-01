@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Ayşegül ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:radial-gradient(circle at top,#ff8fab,#ff4d6d);
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+.section{
+  display:none;
+  padding:40px 20px;
+  animation:fade 2s ease;
+}
+
+#start{display:block;padding-top:130px;}
+
+button{
+  padding:18px 36px;
+  font-size:20px;
+  border:none;
+  border-radius:50px;
+  background:white;
+  color:#ff2f6e;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+#countdown{font-size:52px;margin-top:30px;}
+
+#ring{
+  font-size:90px;
+  margin-top:40px;
+  animation:pulse 2s infinite, glow 3s infinite;
+}
+
+#ringText{
+  font-size:16px;
+  margin-top:10px;
+}
+
+img{
+  width:260px;
+  border-radius:25px;
+  box-shadow:0 0 30px rgba(0,0,0,.4);
+  margin:30px 0;
+}
+
+.text{
+  font-size:18px;
+  line-height:1.9;
+  margin-top:25px;
+}
+
+.float{
+  position:absolute;
+  font-size:24px;
+  animation:floatUp 10s linear infinite;
+  opacity:.8;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(110vh);opacity:0}
+  20%{opacity:1}
+  100%{transform:translateY(-120vh);opacity:0}
+}
+
+@keyframes fade{
+  from{opacity:0;transform:scale(.95)}
+  to{opacity:1;transform:scale(1)}
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.2)}
+  100%{transform:scale(1)}
+}
+
+@keyframes glow{
+  0%{text-shadow:0 0 10px gold}
+  50%{text-shadow:0 0 30px gold}
+  100%{text-shadow:0 0 10px gold}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ARKA PLAN -->
+<div class="float" style="left:10%">❤️</div>
+<div class="float" style="left:30%">🦋</div>
+<div class="float" style="left:50%">❤️</div>
+<div class="float" style="left:70%">🦋</div>
+<div class="float" style="left:90%">❤️</div>
+
+<!-- SAHNE 1 -->
+<div id="start" class="section">
+  <button onclick="begin()">💍 Sonsuza kadar benimle olur musun?</button>
+</div>
+
+<!-- SAHNE 2 -->
+<div id="scene2" class="section">
+  <div id="countdown">5</div>
+</div>
+
+<!-- SAHNE 3 -->
+<div id="scene3" class="section">
+  <div id="ring">💍</div>
+  <div id="ringText">Ayşegül ♾ Baran</div>
+  <div class="text">
+    Bu bir soru değil…<br>
+    Bu bir ömür.
+  </div>
+</div>
+
+<!-- SAHNE 4 (ORİJİNAL YAZI) -->
+<div id="scene4" class="section">
+  <img src="aysgul.jpg">
+  <div class="text">
+    12.03.2025’te başlayan bu hikâye<br>
+    bana şunu öğretti:<br>
+    İnsan, doğru kalbe gelince<br>
+    dünyayı susturabiliyormuş.<br><br>
+
+    Senin yanında acelem yok,<br>
+    korkum yok,<br>
+    yarını düşünürken endişem yok.<br><br>
+
+    Ben seni bir gün değil,<br>
+    bir ömür sevmeye hazırım.<br><br>
+
+    İyi ki varsın ❤️
+  </div>
+
+  <br>
+  <button onclick="final()">Evet ❤️</button>
+</div>
+
+<!-- SAHNE 5 -->
+<div id="scene5" class="section">
+  <div style="font-size:26px;line-height:2">
+    <strong>12.03.2025 → ∞</strong><br><br>
+    Benim eşimsin.Sonsuza kadar 🤍<br>
+Herkes yeni yıla sen yıllarıma ❤️ 
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="muzik.m4a" type="audio/mp4">
+</audio>
+
+<script>
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.style.display='none');
+  document.getElementById(id).style.display='block';
+}
+
+function begin(){
+  show("scene2");
+  let c=5;
+  let cd=document.getElementById("countdown");
+  cd.innerHTML=c;
+
+  let t=setInterval(()=>{
+    c--; cd.innerHTML=c;
+    if(c===0){
+      clearInterval(t);
+      show("scene3");
+      setTimeout(()=>{
+        show("scene4");
+        document.getElementById("music").play();
+      },4000);
+    }
+  },1000);
+}
+
+function final(){
+  show("scene5");
+}
+</script>
+
+</body>
+</html>
